@@ -25,8 +25,11 @@ SECRET_KEY = 'django-insecure-#s6z(crk*&w&p-)iq)7otk6rf$jz)+f3d-w#g26v0p8880oh*6
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    "noteshub-5jdr.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 # Application definition
 
