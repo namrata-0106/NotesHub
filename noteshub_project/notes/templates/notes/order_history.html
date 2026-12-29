@@ -1,0 +1,106 @@
+{% extends "notes/base.html" %}
+
+{% block title %}My Orders - NotesHub{% endblock %}
+
+{% block content %}
+<section class="order-history-page">
+
+    <div class="order-history-heading">
+        <div>
+            <h2>📦 My Orders</h2>
+            <p>Track and manage your ordered study materials.</p>
+        </div>
+
+        <a href="{% url 'note_list' %}" class="order-browse-btn">
+            + Browse Notes
+        </a>
+    </div>
+
+    {% if orders %}
+
+        <div class="order-history-card">
+
+            <div class="order-history-table-header">
+                <span>Order Details</span>
+                <span>Date</span>
+                <span>Amount</span>
+                <span>Status</span>
+                <span>Action</span>
+            </div>
+
+            {% for order in orders %}
+
+            <div class="order-history-row">
+
+                <div class="order-detail-cell">
+                    <div class="order-history-icon">📚</div>
+
+                    <div>
+                        <strong>Order #{{ order.id }}</strong>
+                        <small>
+                            {% for item in order.items.all %}
+                                {{ item.note.title }}{% if not forloop.last %}, {% endif %}
+                            {% empty %}
+                                Study materials
+                            {% endfor %}
+                        </small>
+                    </div>
+                </div>
+
+                <div class="order-date-cell">
+                    {{ order.created_at|date:"d M Y" }}
+                </div>
+
+                <div class="order-amount-cell">
+                    ₹{{ order.total_amount }}
+                </div>
+
+                <div>
+                    <span class="order-status-badge">
+                        {{ order.status }}
+                    </span>
+                </div>
+                <div class="order-action-cell">
+
+                    <a href="{% url 'order_success' id=order.id %}"
+                     class="order-view-btn">
+                          View Order
+                       </a>
+
+                {% if order.status == "Placed" %}
+                <form method="POST"
+                       action="{% url 'cancel_order' id=order.id %}">
+                      {% csrf_token %}
+
+                    <button type="submit" class="order-cancel-btn">
+                       Cancel Order
+                    </button>
+                </form>
+                 {% else %}
+                 <span>Not Available</span>
+                 {% endif %}
+
+               </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="order-history-empty">
+            <div class="order-empty-icon">📦</div>
+            <h3>No Orders Yet</h3>
+            <p>Your placed orders will appear here.</p>
+
+            <a href="{% url 'note_list' %}" class="order-browse-btn">
+                Browse Notes
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+{% endblock %}

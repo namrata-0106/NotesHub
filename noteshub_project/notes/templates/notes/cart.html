@@ -1,0 +1,128 @@
+{% extends "notes/base.html" %}
+
+{% block title %}My Cart - NotesHub{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+
+    <div class="cart-title">
+       <h2>🛒 My Cart</h2>
+
+       <a href="{% url 'note_list' %}" class="cart-add-more">
+        + Add More Notes
+       </a>
+    </div>
+
+    {% if cart_items %}
+
+    <div class="cart-table-card">
+
+        <!-- Table Heading -->
+        <div class="cart-table-header">
+            <div>Note</div>
+            <div>Price</div>
+            <div>Quantity</div>
+            <div>Total</div>
+            <div>Action</div>
+        </div>
+
+        <!-- Cart Items -->
+        {% for item in cart_items %}
+
+        <div class="cart-table-row">
+
+            <div class="cart-note-info">
+
+                <div class="cart-note-icon">
+                    {% if "java" in item.note.subject|lower %}
+                        📚
+                    {% elif "python" in item.note.subject|lower %}
+                        📚
+                    {% elif "web" in item.note.subject|lower %}
+                        🌐
+                    {% elif "network" in item.note.subject|lower %}
+                        🌐
+                    {% elif "cloud" in item.note.subject|lower %}
+                        ☁️
+                    {% elif "data" in item.note.subject|lower %}
+                        📊
+                    {% else %}
+                        📚
+                    {% endif %}
+                </div>
+
+                <div class="cart-note-text">
+                    <a href="{% url 'note_detail' item.note.id %}">
+                        {{ item.note.title }}
+                    </a>
+
+                    <small>{{ item.note.subject }}</small>
+                </div>
+
+            </div>
+
+            <div class="cart-cell-price">
+                ₹{{ item.note.price }}
+            </div>
+
+            <div class="cart-cell-quantity">
+                {{ item.quantity }}
+            </div>
+
+            <div class="cart-cell-total">
+                ₹{{ item.total_price }}
+            </div>
+
+            <div class="cart-cell-action">
+                <a href="{% url 'remove_from_cart' item.note.id %}"
+                   title="Remove item">🗑️</a>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <!-- Total Amount -->
+        <div class="cart-total-row">
+            <span>Total Amount:</span>
+            <strong>₹{{ total }}</strong>
+        </div>
+
+        <!-- Bottom Buttons -->
+        <div class="cart-bottom-actions">
+
+            <a href="{% url 'note_list' %}"
+               class="cart-shopping-btn">
+                Continue Shopping
+            </a>
+
+            <a href="{% url 'checkout' %}"
+               class="cart-proceed-btn">
+                Proceed to Checkout
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+
+        <h3>Your Cart is Empty</h3>
+
+        <p>Add study materials to your cart to get started.</p>
+
+        <a href="{% url 'note_list' %}"
+           class="cart-proceed-btn">
+            Browse Notes
+        </a>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

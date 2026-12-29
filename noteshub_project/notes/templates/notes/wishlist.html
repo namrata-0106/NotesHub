@@ -1,0 +1,106 @@
+{% extends "notes/base.html" %}
+
+{% block title %}My Wishlist - NotesHub{% endblock %}
+
+{% block content %}
+
+<section class="wishlist-page">
+
+    <!-- Page Heading -->
+    <div class="wishlist-heading">
+        <h1><span>♥</span> My Wishlist</h1>
+        <p>Your saved study materials, all in one place.</p>
+    </div>
+
+    {% if wishlist_items %}
+
+        <div class="wishlist-grid">
+
+            {% for item in wishlist_items %}
+
+                <article class="wishlist-card">
+
+                    <!-- Subject Icon -->
+                    <div class="wishlist-card-top">
+
+                        <div class="wishlist-subject-icon">
+
+                            {% if "java" in item.note.subject|lower %}
+                                📚
+                            {% elif "python" in item.note.subject|lower %}
+                                📚
+                            {% elif "web" in item.note.subject|lower %}
+                                🌐
+                            {% elif "network" in item.note.subject|lower %}
+                                🌐
+                            {% elif "cloud" in item.note.subject|lower %}
+                                ☁️
+                            {% elif "data" in item.note.subject|lower %}
+                                📊
+                            {% elif "database" in item.note.subject|lower or "sql" in item.note.subject|lower %}
+                                🗄️
+                            {% else %}
+                                📚
+                            {% endif %}
+
+                        </div>
+
+                        <a href="{% url 'remove_from_wishlist' item.note.id %}"
+                           class="wishlist-remove"
+                           title="Remove from Wishlist"
+                           aria-label="Remove {{ item.note.title }} from Wishlist">
+                            ♥
+                        </a>
+
+                    </div>
+
+                    <!-- Note Information -->
+                    <div class="wishlist-card-body">
+
+                        <h3>{{ item.note.title }}</h3>
+
+                        <p class="wishlist-subject">
+                            {{ item.note.course }} · Semester {{ item.note.semester }}
+                        </p>
+
+                        <p class="wishlist-description">
+                            {{ item.note.description }}
+                        </p>
+
+                        <div class="wishlist-card-bottom">
+
+                            <strong>₹{{ item.note.price }}</strong>
+
+                            <a href="{% url 'note_detail' item.note.id %}"
+                               class="wishlist-view-button">
+                                View Details →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="wishlist-empty">
+            <div>♡</div>
+            <h2>Your Wishlist is Empty</h2>
+            <p>Save your favourite study materials here for easy access.</p>
+
+            <a href="{% url 'note_list' %}"
+               class="wishlist-view-button">
+                Explore Notes →
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

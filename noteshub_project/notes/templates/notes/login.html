@@ -1,0 +1,67 @@
+{% extends "notes/base.html" %}
+
+{% block title %}
+Login - NotesHub
+{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>Welcome back</h2>
+
+        <p class="muted">
+            Login to continue to NotesHub.
+        </p>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                required
+            >
+
+            <button
+                class="btn primary"
+                type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <p class="form-footer">
+
+            Don't have an account?
+
+            <a href="{% url 'register' %}">
+                Register
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

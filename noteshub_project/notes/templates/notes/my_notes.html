@@ -1,0 +1,116 @@
+{% extends "notes/base.html" %}
+
+{% block title %}
+My Notes - NotesHub
+{% endblock %}
+
+
+{% block content %}
+
+<section class="section">
+
+    <div class="page-heading">
+<p class="eyebrow">
+    ADMIN NOTE MANAGEMENT
+</p>
+
+<h1>
+    Manage Notes
+</h1>
+
+<p>
+    Upload, edit and delete academic notes.
+</p>
+        
+    </div>
+
+
+    <div class="notes-grid">
+
+        {% for note in notes %}
+
+        <div class="note-card">
+
+            <div class="note-icon">
+                📄
+            </div>
+
+
+            {% if note.is_verified %}
+
+            <span class="verified">
+                ✓ Verified
+            </span>
+
+            {% else %}
+
+            <span class="pending">
+                Pending Verification
+            </span>
+
+            {% endif %}
+
+
+            <h3>
+                {{ note.title }}
+            </h3>
+
+
+            <p>
+                {{ note.subject }}
+            </p>
+
+
+            <p class="muted">
+                {{ note.course }}
+                ·
+                Semester {{ note.semester }}
+            </p>
+
+
+            <div class="card-actions">
+
+                <a href="{% url 'note_detail' note.id %}">
+                    View
+                </a>
+
+                <a href="{% url 'note_update' note.id %}">
+                    Edit
+                </a>
+
+                <a href="{% url 'note_delete' note.id %}"
+                   class="delete-link">
+
+                    Delete
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+        <div class="empty-box">
+
+            <h3>
+                You haven't uploaded any notes yet.
+            </h3>
+
+            <a href="{% url 'note_create' %}"
+               class="btn primary">
+
+                Upload Your First Note
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,225 @@
+{% extends "notes/base.html" %}
+
+{% block title %}{{ note.title }} - NotesHub{% endblock %}
+
+{% block content %}
+
+<section class="note-detail-page">
+
+    <!-- Breadcrumb -->
+    <div class="detail-breadcrumb">
+        <a href="{% url 'home' %}">Home</a>
+        <span>›</span>
+        <a href="{% url 'note_list' %}">Notes</a>
+        <span>›</span>
+        <span>{{ note.title }}</span>
+    </div>
+
+    <!-- Main Detail Card -->
+    <div class="note-detail-layout">
+
+        <!-- LEFT: Note Preview -->
+        <div class="detail-preview-column">
+
+            <div class="detail-preview-card">
+
+                <div class="detail-preview-top">
+                    <span class="detail-preview-label">
+                        NOTES HUB
+                    </span>
+
+                    <span class="detail-preview-book">📚</span>
+                </div>
+
+                <div class="detail-preview-content">
+                    <div class="detail-large-icon">
+
+                       {% if "java" in note.subject|lower %}
+                          📚
+                        {% elif "python" in note.subject|lower %}
+                          📚
+                        {% elif "web" in note.subject|lower %}
+                           🌐
+                        {% elif "network" in note.subject|lower %}
+                            🌐
+                        {% elif "cloud" in note.subject|lower %}
+                            ☁️
+                          {% elif "data" in note.subject|lower %}
+                            📊
+                        {% elif "database" in note.subject|lower or "sql" in note.subject|lower %}
+                             🗄️
+                        {% else %}
+                             📚
+                         {% endif %}
+
+                    </div>
+
+                    <h2>{{ note.subject }}</h2>
+
+                    <p>{{ note.title }}</p>
+
+                    <div class="detail-preview-line"></div>
+
+                    <span>SEMESTER {{ note.semester }}</span>
+                </div>
+
+                <div class="detail-preview-footer">
+                    LEARN · EXPLORE · GROW
+                </div>
+
+            </div>
+
+            <div class="detail-preview-caption">
+                <span>✓</span>
+                Academic Study Material
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT: Note Information -->
+        <div class="detail-information">
+
+            <div class="detail-top-label">
+                <span class="detail-status-dot"></span>
+                ACADEMIC STUDY MATERIAL
+            </div>
+
+            <span class="detail-semester-badge">
+                Semester {{ note.semester }}
+            </span>
+
+            <h1>{{ note.title }}</h1>
+
+            <p class="detail-description">
+                {{ note.description }}
+            </p>
+
+
+            <!-- Note Information -->
+            <div class="detail-information-grid">
+
+                <div class="detail-information-item">
+                    <span class="detail-info-icon">🏫</span>
+                    <div>
+                        <small>College</small>
+                        <strong>{{ note.college }}</strong>
+                    </div>
+                </div>
+
+                <div class="detail-information-item">
+                    <span class="detail-info-icon">🎓</span>
+                    <div>
+                        <small>Course</small>
+                        <strong>{{ note.course }}</strong>
+                    </div>
+                </div>
+
+                <div class="detail-information-item">
+                    <span class="detail-info-icon">📚</span>
+                    <div>
+                        <small>Subject</small>
+                        <strong>{{ note.subject }}</strong>
+                    </div>
+                </div>
+
+                <div class="detail-information-item">
+                    <span class="detail-info-icon">📝</span>
+                    <div>
+                        <small>Topic</small>
+                        <strong>{{ note.topic }}</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Price -->
+            <div class="detail-price-panel">
+                <div>
+                    <span>Price of Notes</span>
+                    <small>Academic study material</small>
+                </div>
+
+                <strong>₹{{ note.price }}</strong>
+            </div>
+
+
+            <!-- PDF -->
+            {% if note.pdf_file %}
+            <a href="{{ note.pdf_file.url }}"
+               target="_blank"
+               class="detail-pdf-button">
+                <span>📄</span>
+                View PDF
+                <span class="detail-button-arrow">↗</span>
+            </a>
+            {% endif %}
+
+
+            <!-- Wishlist and Cart -->
+            <div class="detail-action-buttons">
+
+                {% if user.is_authenticated %}
+
+                <a href="{% url 'add_to_cart' note.id %}"
+                   class="detail-cart-button">
+                    🛒 Add to Cart
+                </a>
+
+                <a href="{% url 'add_to_wishlist' note.id %}"
+                   class="detail-wishlist-button">
+                    ♡ Wishlist
+                </a>
+
+                {% else %}
+
+                <a href="{% url 'login' %}"
+                   class="detail-cart-button">
+                    🛒 Login to Add Cart
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="detail-wishlist-button">
+                    ♡ Login to Add Wishlist
+                </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Admin Actions -->
+            {% if user.is_staff %}
+            <div class="detail-owner-actions">
+
+                <a href="{% url 'note_update' note.id %}"
+                   class="detail-edit-button">
+                    ✏️ Edit Note
+                </a>
+
+                <a href="{% url 'note_delete' note.id %}"
+                   class="detail-delete-button">
+                    🗑 Delete Note
+                </a>
+
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Information -->
+    <div class="detail-bottom-note">
+        <span>💡</span>
+
+        <p>
+            Explore academic materials and find notes that support
+            your learning journey with NotesHub.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

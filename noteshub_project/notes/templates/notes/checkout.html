@@ -1,0 +1,72 @@
+{% extends "notes/base.html" %}
+
+{% block title %}Checkout - NotesHub{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="checkout-heading">
+        <h2>📦 Checkout</h2>
+        <p>Review your order before placing it.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <!-- Order Summary -->
+        <div class="checkout-summary-card">
+
+            <div class="checkout-card-heading">
+                <h3>Order Summary</h3>
+            </div>
+
+            {% for item in cart_items %}
+
+            <div class="checkout-item">
+
+                <div class="checkout-item-info">
+
+                    <div class="checkout-item-icon">
+                        📚
+                    </div>
+
+                    <div class="checkout-item-details">
+                        <h4>{{ item.note.title }}</h4>
+                        <p>{{ item.note.subject }}</p>
+                        <small>Quantity: {{ item.quantity }}</small>
+                    </div>
+
+                </div>
+
+                <div class="checkout-item-price">
+                    ₹{{ item.note.price }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <div class="checkout-total">
+                <span>Total Amount</span>
+                <strong>₹{{ total }}</strong>
+            </div>
+
+            <form method="POST" action="{% url 'place_order' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="checkout-place-order">
+                    Place Order →
+                </button>
+            </form>
+
+            <a href="{% url 'cart' %}" class="checkout-back-cart">
+                ← Back to Cart
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

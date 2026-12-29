@@ -1,0 +1,58 @@
+{% extends "notes/base.html" %}
+
+{% block title %}
+{{ title }} - NotesHub
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-container wide">
+
+    <div class="form-card">
+
+        <p class="small-title">
+            NOTE MANAGEMENT
+        </p>
+
+        <h2>
+            {{ title }}
+        </h2>
+
+        <p class="muted">
+            Add academic information so students
+            can easily find your note.
+        </p>
+
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            {{ form.as_p }}
+
+
+            <button class="btn primary"
+                    type="submit">
+
+                Save Note
+
+            </button>
+
+
+            <a href="{% url 'note_list' %}"
+               class="btn secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+```html
+{% extends "notes/base.html" %}
+
+{% block title %}Register - NotesHub{% endblock %}
+
+{% block content %}
+
+<section class="auth-page register-page">
+
+    <div class="auth-left">
+        <div class="auth-brand">📚 NotesHub</div>
+
+        <span class="auth-eyebrow">
+            JOIN THE NOTES HUB COMMUNITY
+        </span>
+
+        <h1>Create Your<br>Learning Journey.</h1>
+
+        <p>
+            Create your account and discover quality academic
+            notes, organized for smarter learning.
+        </p>
+    </div>
+
+    <div class="auth-right">
+        <div class="auth-card">
+
+            <h2>Create Your Account</h2>
+            <p class="auth-subtitle">
+                Join NotesHub and start accessing quality notes
+            </p>
+
+            {% if form.errors %}
+                <div class="error">
+                    Please correct the errors below.
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn primary auth-submit">
+                    Register
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
+```

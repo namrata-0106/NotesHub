@@ -1,0 +1,55 @@
+{% extends "notes/base.html" %}
+
+{% block title %}
+Delete Note - NotesHub
+{% endblock %}
+
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>
+            Delete Note?
+        </h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ note.title }}</strong>?
+        </p>
+
+        <p class="muted">
+            This action cannot be undone.
+        </p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="btn danger">
+
+                Yes, Delete
+
+            </button>
+
+
+            <a
+                href="{% url 'note_detail' note.id %}"
+                class="btn secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

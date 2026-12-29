@@ -1,0 +1,46 @@
+{% extends "notes/base.html" %}
+
+{% block title %}
+Order Successful - NotesHub
+{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h2>🎉 Order Placed Successfully!</h2>
+
+        <p>
+            Thank you for using NotesHub.
+        </p>
+
+        <p>
+            <strong>Order ID:</strong>
+            #{{ order.id }}
+        </p>
+
+        <p>
+            <strong>Total Amount:</strong>
+            ₹{{ order.total_amount }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ order.status }}
+        </p>
+
+        <br>
+
+        <a
+            href="{% url 'note_list' %}"
+            class="btn primary">
+            Continue Browsing
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,161 @@
+
+{% extends "notes/base.html" %}
+
+{% block title %}Browse Notes - NotesHub{% endblock %}
+
+{% block content %}
+
+<section class="browse-page">
+
+    <div class="browse-header">
+        <div>
+            <span class="browse-eyebrow">NOTESHUB LIBRARY</span>
+            <h1>Browse Notes</h1>
+            <p>Find the right study materials for your next exam.</p>
+        </div>
+
+        <div class="browse-count">
+            <span>📚</span>
+            <div>
+                <strong>{{ notes|length }}</strong>
+                <small>Notes available</small>
+            </div>
+        </div>
+    </div>
+
+    <form method="GET" class="browse-filter">
+
+        <div class="filter-field">
+            <label for="search">Search notes</label>
+            <input
+                id="search"
+                type="text"
+                name="search"
+                value="{{ request.GET.search|default:'' }}"
+                placeholder="Search by title..."
+            >
+        </div>
+
+        <div class="filter-field">
+            <label for="college">College</label>
+            <input
+                id="college"
+                type="text"
+                name="college"
+                value="{{ request.GET.college|default:'' }}"
+                placeholder="Enter college"
+            >
+        </div>
+
+        <div class="filter-field">
+            <label for="course">Course</label>
+            <input
+                id="course"
+                type="text"
+                name="course"
+                value="{{ request.GET.course|default:'' }}"
+                placeholder="e.g. BCA, BSc"
+            >
+        </div>
+
+        <div class="filter-field">
+            <label for="semester">Semester</label>
+            <select id="semester" name="semester">
+                <option value="">All Semesters</option>
+                {% for number in "123456"|make_list %}
+                <option value="{{ number }}"
+                    {% if request.GET.semester == number %}selected{% endif %}>
+                    Semester {{ number }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="subject">Subject</label>
+            <input
+                id="subject"
+                type="text"
+                name="subject"
+                value="{{ request.GET.subject|default:'' }}"
+                placeholder="e.g. Java"
+            >
+        </div>
+
+        <button type="submit" class="btn primary browse-search">
+            Search Notes →
+        </button>
+
+    </form>
+
+    <div class="browse-results-heading">
+        <div>
+            <h2>Available Study Materials</h2>
+            <p>Explore notes by subject and semester.</p>
+        </div>
+
+        <a href="{% url 'note_list' %}" class="browse-reset">
+            Clear filters
+        </a>
+    </div>
+
+    <div class="notes-grid browse-grid">
+
+        {% for note in notes %}
+
+        <article class="note-card browse-card">
+
+            <div class="browse-cover">
+                <span class="cover-symbol">N.</span>
+                <span class="cover-label">STUDY MATERIAL</span>
+                <span class="cover-subject">{{ note.subject }}</span>
+                <span class="cover-title">{{ note.title }}</span>
+                <span class="cover-semester">
+                    SEMESTER {{ note.semester }}
+                </span>
+            </div>
+
+            <div class="browse-card-content">
+
+                <span class="badge">
+                    Semester {{ note.semester }}
+                </span>
+
+                <h3>{{ note.title }}</h3>
+
+                <p class="browse-subject">{{ note.subject }}</p>
+
+                <p class="muted">
+                    {{ note.course }}{% if note.college %} · {{ note.college }}{% endif %}
+                </p>
+
+                <div class="card-bottom browse-card-bottom">
+                    <strong>₹{{ note.price }}</strong>
+
+                    <a href="{% url 'note_detail' note.id %}">
+                        View Details →
+                    </a>
+                </div>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-box browse-empty">
+            <div class="empty-icon">📚</div>
+            <h3>No notes found</h3>
+            <p>Try another title, subject, course or semester.</p>
+            <a href="{% url 'note_list' %}" class="btn primary">
+                View All Notes
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

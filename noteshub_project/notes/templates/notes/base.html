@@ -1,0 +1,76 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>{% block title %}NotesHub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'home' %}" class="logo">
+        <span class="brand-icon">▣</span>
+        Notes<span class="brand-accent">Hub</span>
+    </a>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'note_list' %}">Notes</a>
+
+        {% if user.is_authenticated %}
+            {% if user.is_staff %}
+                <a href="{% url 'note_create' %}">Upload Notes</a>
+                <a href="{% url 'my_notes' %}">My Notes</a>
+                
+                
+            {% endif %}
+
+            <a href="{% url 'wishlist' %}">Wishlist</a>
+            <a href="{% url 'cart' %}">Cart</a>
+            <a href="{% url 'order_history' %}">Orders</a>
+            <a href="{% url 'logout' %}">Logout</a>
+            <a href="/admin" class="profile-link" title="Admin Panel">
+                    👤
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}" class="nav-button">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% if messages %}
+    <div class="toast-container">
+        {% for message in messages %}
+            <div class="toast-message">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>© 2026 NotesHub · Learn Better, Every Day.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+        document.querySelectorAll(".toast-message").forEach(function (message) {
+            message.style.opacity = "0";
+            setTimeout(function () {
+                message.remove();
+            }, 400);
+        });
+    }, 3000);
+});
+</script>
+
+</body>
+</html>

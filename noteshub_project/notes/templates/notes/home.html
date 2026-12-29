@@ -1,0 +1,209 @@
+
+{% extends "notes/base.html" %}
+{% load static %}
+
+{% block title %}NotesHub - Study Smarter{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="home-hero">
+    <div class="home-hero-content">
+
+        <span class="home-eyebrow">
+            ✦ YOUR LEARNING JOURNEY STARTS HERE
+        </span>
+
+        <h1>
+            Your Academic Notes,
+            <span>All in One Place.</span>
+        </h1>
+
+        <p class="home-description">
+            Find, explore and manage quality academic notes.
+            Discover study materials that match your course,
+            semester and subjects — all in one place.
+        </p>
+
+        <form method="GET"
+              action="{% url 'note_list' %}"
+              class="home-search">
+
+            <input
+                type="search"
+                name="search"
+                placeholder="Search notes by title, subject, course..."
+                aria-label="Search academic notes">
+
+            <button type="submit">
+                Search Notes <span>→</span>
+            </button>
+        </form>
+
+        <div class="home-hero-buttons">
+            <a href="{% url 'note_list' %}"
+               class="home-btn home-btn-primary">
+                Explore All Notes →
+            </a>
+
+            {% if user.is_staff %}
+                <a href="{% url 'note_create' %}"
+                   class="home-btn home-btn-light">
+                    + Upload Notes
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="home-trust">
+            <span>✓ Easy to Explore</span>
+            <span>✓ Organized Study Materials</span>
+            <span>✓ Student Friendly</span>
+        </div>
+    </div>
+
+    <!-- RIGHT-SIDE EDUCATION ILLUSTRATION -->
+    <div class="home-hero-art" aria-hidden="true">
+
+        <div class="home-art-circle"></div>
+
+        <span class="home-art-spark home-spark-one">✦</span>
+        <span class="home-art-spark home-spark-two">✧</span>
+
+        <div class="home-cap">🎓</div>
+
+        <div class="home-books">
+            <div class="home-book home-book-one">
+                <span>JAVA</span>
+            </div>
+            <div class="home-book home-book-two">
+                <span>PYTHON</span>
+            </div>
+            <div class="home-book home-book-three">
+                <span>WEB DEV</span>
+            </div>
+        </div>
+
+        <div class="home-art-caption">
+            LEARN <span>·</span> EXPLORE <span>·</span> GROW
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="home-features">
+
+    <div class="home-feature">
+        <div class="home-feature-icon">📚</div>
+        <div>
+            <h3>Wide Collection</h3>
+            <p>Explore academic study materials</p>
+        </div>
+    </div>
+
+    <div class="home-feature">
+        <div class="home-feature-icon">⌕</div>
+        <div>
+            <h3>Easy Search</h3>
+            <p>Find notes in seconds</p>
+        </div>
+    </div>
+
+    <div class="home-feature">
+        <div class="home-feature-icon">✓</div>
+        <div>
+            <h3>Quality Materials</h3>
+            <p>Discover useful study resources</p>
+        </div>
+    </div>
+
+    <div class="home-feature">
+        <div class="home-feature-icon">🎓</div>
+        <div>
+            <h3>Student Friendly</h3>
+            <p>Study smarter, every day</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- POPULAR / LATEST NOTES -->
+<section class="section home-notes-section">
+
+    <div class="section-heading home-section-heading">
+        <div>
+            <p class="small-title">YOUR NEXT STUDY RESOURCE</p>
+            <h2>Explore Latest Notes</h2>
+            <p class="muted">
+                Find study materials for your learning journey.
+            </p>
+        </div>
+
+        <a href="{% url 'note_list' %}">
+            View All Notes →
+        </a>
+    </div>
+
+    <div class="notes-grid home-notes-grid">
+
+        {% for note in notes %}
+        <article class="note-card home-note-card">
+
+            <div class="home-note-cover">
+                <span class="home-note-cover-icon">📚</span>
+                <span class="home-note-cover-label">
+                    {{ note.subject }}
+                </span>
+            </div>
+
+            <div class="home-note-body">
+
+                <span class="badge">
+                    Semester {{ note.semester }}
+                </span>
+
+                <h3>{{ note.title }}</h3>
+
+                <p class="home-note-subject">
+                    {{ note.subject }}
+                </p>
+
+                <p class="muted home-note-course">
+                    {{ note.course }}
+                </p>
+
+                <div class="card-bottom home-note-bottom">
+                    <strong>₹{{ note.price }}</strong>
+
+                    <a href="{% url 'note_detail' note.id %}">
+                        View Details →
+                    </a>
+                </div>
+
+            </div>
+        </article>
+
+        {% empty %}
+
+        <div class="empty-box home-empty">
+            <div class="home-empty-icon">📚</div>
+            <h3>Your notes library starts here</h3>
+            <p class="muted">
+                New study materials will appear here when notes
+                are added to NotesHub.
+            </p>
+
+            <a href="{% url 'note_list' %}"
+               class="btn primary">
+                Browse Notes
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
